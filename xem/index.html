@@ -30,6 +30,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #lb svg{width:26px;height:26px}#lang.show~#lb.on{display:grid}
 #toast{position:absolute;left:16px;right:16px;bottom:calc(max(40px,env(safe-area-inset-bottom) + 28px));z-index:5;background:rgba(40,20,60,.9);color:#fff;font-weight:700;font-size:15px;text-align:center;padding:12px 14px;border-radius:16px}
 .vf{margin-top:10px;border:0;background:none;color:#8a5a3a;font-size:15px;font-weight:700;text-decoration:underline;padding:6px}
+#gt{justify-content:center;background:rgba(20,10,40,.55);z-index:7}#gt .card{margin-top:0}#gt input,#gt textarea{display:block;width:100%;box-sizing:border-box;margin:8px 0 0;padding:10px 12px;border:2px solid #e8c9a0;border-radius:12px;font:600 16px 'Baloo 2',sans-serif;color:#4a2412;background:#fff}#gt textarea{resize:none;word-break:break-all}#gtF{width:100%;margin-top:8px}#gt .btns{margin-top:10px;display:block}#gt .btns .again{width:100%}
 #qv{justify-content:center;background:rgba(20,10,40,.55);z-index:6}#qv .card{margin-top:0}
 #qc{position:static;inset:auto;height:auto;width:100%;max-width:300px;aspect-ratio:1;display:block;margin:6px auto;background:#fff;border-radius:12px}
 .qn{margin:6px 0 0;font-size:16px;font-weight:700;color:#4a2412}
@@ -98,6 +99,14 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
     <p class="note" id="note" hidden></p>
     <button class="vf" id="vf" hidden><span id="vfT">Mã xác minh kỷ lục</span></button>
   </div></div>
+  <div class="ov" id="gt"><div class="card">
+    <p class="qh" id="gtH"></p>
+    <input id="gtP" type="password" autocomplete="current-password">
+    <textarea id="gtC" rows="3" inputmode="numeric"></textarea>
+    <button class="save" id="gtF" hidden><span id="gtFT"></span></button><input id="gtI" type="file" accept="image/*" hidden>
+    <div class="btns"><button class="again" id="gtGo"><span id="gtGoT"></span></button></div>
+    <p class="note" id="gtM" hidden></p>
+  </div></div>
   <div class="ov" id="qv"><div class="card">
     <p class="qh" id="qvH"></p><p class="qa" id="qvA" hidden></p>
     <canvas id="qc" width="600" height="600"></canvas>
@@ -131,10 +140,10 @@ try{muted=localStorage.getItem('tnk_mute')==='1'}catch(e){}
 const TXT={
  vi:{best:'Kỷ lục',perfect:'Hoàn hảo',close:'Suýt rơi!',pass:'Qua ải! +2',hic:'hức!',gulp:'ực',save:'Lưu thành tích',again:'Chơi lại',privacy:'Quyền riêng tư',
    score:'Điểm',newBest:'Kỷ lục mới!',saving:'Đang lưu…',saved:'Đã lưu vào thư viện ảnh!',saveFail:'Chưa lưu được ảnh, thử lại nhé.',hold:'Nếu ảnh chưa tải về, nhấn giữ vào ảnh để lưu.',
-   canvas:'Màn chơi: chạm để nhảy',shot:'Ảnh thành tích',mute:'Tắt âm thanh',unmute:'Bật âm thanh',vibOff:'Tắt rung',vibOn:'Bật rung',file:'diem',lang:'Đổi sang tiếng Anh',bzz:'Rè rè!',splat:'BẸP!',aaa:'Áaaa!',west:'Tây Trúc',qr1:'Quét để xem lại',qr2:'cú nhảy huyền thoại này!',qr3:'Tôn Nhậu Không · App Store & Google Play',rpTap:'Chạm để xem lại pha chơi',rpOf:'Pha chơi',rpPts:'điểm',rpFast:'Chạm để tua nhanh',rpOk:'Hợp lệ ✓',rpBad:'Không khớp ✗',rpOkN:'Pha chơi hợp lệ: chơi lại đúng {s} điểm.',rpBadN:'Không khớp: ảnh ghi {a} điểm, chơi lại chỉ ra {s}.',rpBroken:'Mã xem lại bị hỏng hoặc không đọc được.',rpAgain:'Xem lại',rpNone:'Trang này để xem lại mã xác minh kỷ lục. Hãy quét mã QR trong game.',news:'Thông báo',noNews:'Chưa có thông báo nào.',back:'Quay lại',vf:'Mã xác minh kỷ lục',vfH:'Kỷ lục {s} điểm',vfN:'Mã QR này để xác minh lần chơi tốt nhất của bạn.',saveQ:'Lưu',fileQ:'ma-xac-minh',close:'Đóng',rpGet:'Tải game',atF:'Chơi lúc {t} ngày {d} (giờ VN)',lb:'Bảng xếp hạng'},
+   canvas:'Màn chơi: chạm để nhảy',shot:'Ảnh thành tích',mute:'Tắt âm thanh',unmute:'Bật âm thanh',vibOff:'Tắt rung',vibOn:'Bật rung',file:'diem',lang:'Đổi sang tiếng Anh',bzz:'Rè rè!',splat:'BẸP!',aaa:'Áaaa!',west:'Tây Trúc',qr1:'Quét để xem lại',qr2:'cú nhảy huyền thoại này!',qr3:'Tôn Nhậu Không · App Store & Google Play',rpTap:'Chạm để xem lại pha chơi',rpOf:'Pha chơi',rpPts:'điểm',rpFast:'Chạm để tua nhanh',rpOk:'Hợp lệ ✓',rpBad:'Không khớp ✗',rpOkN:'Pha chơi hợp lệ: chơi lại đúng {s} điểm.',rpBadN:'Không khớp: ảnh ghi {a} điểm, chơi lại chỉ ra {s}.',rpBroken:'Mã xem lại bị hỏng hoặc không đọc được.',rpAgain:'Xem lại',rpNone:'Trang này để xem lại mã xác minh kỷ lục. Hãy quét mã QR trong game.',news:'Thông báo',noNews:'Chưa có thông báo nào.',back:'Quay lại',vf:'Mã xác minh kỷ lục',vfH:'Kỷ lục {s} điểm',vfN:'Mã QR này để xác minh lần chơi tốt nhất của bạn.',saveQ:'Lưu',fileQ:'ma-xac-minh',close:'Đóng',rpGet:'Tải game',atF:'Chơi lúc {t} ngày {d} (giờ VN)',gtH:'Xem lại mã xác minh (BTC)',gtP:'Mật khẩu BTC',gtC:'Dán dãy số đọc từ mã QR',gtF:'Chọn ảnh mã QR',gtGo:'Xem lại',gtBadP:'Sai mật khẩu.',gtBadC:'Không đọc được mã. Kiểm tra lại dãy số.',gtNoQR:'Không tìm thấy mã QR trong ảnh.',lb:'Bảng xếp hạng'},
  en:{best:'Best',perfect:'Perfect',close:'Close call!',pass:'Challenge! +2',hic:'hic!',gulp:'glug',save:'Save score',again:'Play again',privacy:'Privacy',
    score:'Score',newBest:'New best!',saving:'Saving…',saved:'Saved to your photos!',saveFail:'Could not save the image, try again.',hold:'If the image did not download, press and hold it to save.',
-   canvas:'Game: tap to jump',shot:'Achievement image',mute:'Mute sound',unmute:'Unmute sound',vibOff:'Turn off vibration',vibOn:'Turn on vibration',file:'points',lang:'Switch to Vietnamese',bzz:'Bzzzt!',splat:'SPLAT!',aaa:'Aaaa!',west:'The West',qr1:'Scan to watch',qr2:'this legendary jump again!',qr3:'Tôn Nhậu Không · App Store & Google Play',rpTap:'Tap to watch the replay',rpOf:'Replay',rpPts:'points',rpFast:'Tap to fast-forward',rpOk:'Valid ✓',rpBad:'Mismatch ✗',rpOkN:'Valid run: the replay scores exactly {s}.',rpBadN:'Mismatch: the image says {a}, the replay only scores {s}.',rpBroken:'This replay code is broken or unreadable.',rpAgain:'Watch again',rpNone:'This page replays record verification codes. Scan a QR code from the game.',news:'News',noNews:'No news yet.',back:'Back',vf:'Record verification code',vfH:'Best: {s} points',vfN:'This QR code verifies your best run.',saveQ:'Save',fileQ:'verification-code',close:'Close',rpGet:'Get the game',atF:'Played at {t} on {d} (Vietnam time)',lb:'Leaderboard'}};
+   canvas:'Game: tap to jump',shot:'Achievement image',mute:'Mute sound',unmute:'Unmute sound',vibOff:'Turn off vibration',vibOn:'Turn on vibration',file:'points',lang:'Switch to Vietnamese',bzz:'Bzzzt!',splat:'SPLAT!',aaa:'Aaaa!',west:'The West',qr1:'Scan to watch',qr2:'this legendary jump again!',qr3:'Tôn Nhậu Không · App Store & Google Play',rpTap:'Tap to watch the replay',rpOf:'Replay',rpPts:'points',rpFast:'Tap to fast-forward',rpOk:'Valid ✓',rpBad:'Mismatch ✗',rpOkN:'Valid run: the replay scores exactly {s}.',rpBadN:'Mismatch: the image says {a}, the replay only scores {s}.',rpBroken:'This replay code is broken or unreadable.',rpAgain:'Watch again',rpNone:'This page replays record verification codes. Scan a QR code from the game.',news:'News',noNews:'No news yet.',back:'Back',vf:'Record verification code',vfH:'Best: {s} points',vfN:'This QR code verifies your best run.',saveQ:'Save',fileQ:'verification-code',close:'Close',rpGet:'Get the game',atF:'Played at {t} on {d} (Vietnam time)',gtH:'Replay a verification code (organizers)',gtP:'Organizer password',gtC:'Paste the digits read from the QR code',gtF:'Choose a QR image',gtGo:'Watch replay',gtBadP:'Wrong password.',gtBadC:'Could not read this code. Check the digits.',gtNoQR:'No QR code found in this image.',lb:'Leaderboard'}};
 let LANG='vi';
 {let s='';try{s=localStorage.getItem('tnk_lang')||''}catch(e){}
  if(s!=='vi'&&s!=='en')s='vi'; // Vietnamese until the player picks English with the globe button
@@ -793,7 +802,7 @@ function unpackRun(d){if(!/^\d+$/.test(d))return null;const K={3:1,5:2,8:3,10:4,
   let p=0;const u8=()=>{if(p>=b.length)throw 0;return b[p++]},vi=()=>{let v=0,m=1,x;do{x=u8();v+=(x&127)*m;m*=128}while(x&128);return v};
   try{const ver=u8();if(ver!==1&&ver!==2)return null;const seed=((u8()<<24)|(u8()<<16)|(u8()<<8)|u8())>>>0,at=ver===2?T0+vi()*6e4:0,n0=vi(),sc=vi(),n=vi();if(n>5e4)return null;const taps=[];let q=n0;for(let i=0;i<n;i++){q+=vi();taps.push(q)}if(ver===2){const e=p,h=CK(b.slice(0,e));if(u8()!==h>>8||u8()!==(h&255))return null}return{seed,n0,score:sc,taps,at}}catch(e){return null}}
 function fmtAt(at){if(!at)return '';const d=new Date(at+7*3600e3),z=v=>String(v).padStart(2,'0'),hm=z(d.getUTCHours())+':'+z(d.getUTCMinutes()),day=z(d.getUTCDate())+'/'+z(d.getUTCMonth()+1)+'/'+d.getUTCFullYear();return tr('atF').replace('{t}',hm).replace('{d}',day)}
-function runQR(d){try{const q=qrcode(0,'L');q.addData(RURL,'Byte');q.addData(d||packRun(),'Numeric');q.make();return q}catch(e){return null}}
+function runQR(d){try{const q=qrcode(0,'L');q.addData(d||packRun(),'Numeric');q.make();return q}catch(e){return null}}
 function replayTick(){const R=REPLAY;if(st==='menu'&&stepN===R.n0)start(true);while(R.k<R.taps.length&&R.taps[R.k]<stepN)R.k++;if(R.taps[R.k]===stepN){tapQ=true;R.k++}}
 function replayGo(){const R=REPLAY;$('over').classList.remove('show');reset(R.seed);R.k=0;R.sp=1;R.wait=false;
   // the time spent on the start screen is skipped straight through
@@ -802,9 +811,22 @@ function replayHud(){const R=REPLAY;$('sub').textContent=tr('rpOf')+' '+R.score+
 function replayDone(){const R=REPLAY,ok=score===R.score;if(!why)why=quip('short');sceneV=Math.floor(Math.random()*4);cardNew=false;showCard();
   const n=$('note');n.hidden=false;n.textContent=tr(ok?'rpOkN':'rpBadN').replace('{s}',score).replace('{a}',R.score)+(R.at?'\n'+fmtAt(R.at):'');
   setTimeout(()=>{$('over').classList.add('show');$('lang').classList.add('show')},450)}
+const BTC_H='d99158be2ce81aace2725c33577f0c7d4bd10e15dbccf6f35005c03be7b3ee59',BTC_K='tnk_btc';
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const btcOk=()=>{try{return localStorage.getItem(BTC_K)===BTC_H}catch(e){return false}};
+// organizer page: the password is checked here, then the code goes in the address (#digits) and the page reloads into the replay
+function gateText(){$('gtH').textContent=tr('gtH');$('gtP').placeholder=tr('gtP');$('gtC').placeholder=tr('gtC');$('gtGoT').textContent=tr('gtGo');$('gtFT').textContent=tr('gtF');$('gtM').hidden=true}
+function gateShow(code){$('save').hidden=true;$('h1').textContent='';gateText();
+  $('gtP').hidden=btcOk();if(code)$('gtC').value=code;$('gtF').hidden=!('BarcodeDetector' in window);$('gt').classList.add('show');REPLAY={broken:1,none:1,wait:true,sp:1,taps:[],k:0}}
+function gateMsg(k){const m=$('gtM');m.hidden=false;m.textContent=tr(k)}
+['gt','gtP','gtC'].forEach(i=>$(i).addEventListener('pointerdown',e=>e.stopPropagation()));
+$('gtGo').onclick=async e=>{e.stopPropagation();if(!btcOk()){if(await sha($('gtP').value.trim())!==BTC_H)return gateMsg('gtBadP');try{localStorage.setItem(BTC_K,BTC_H)}catch(x){}}
+  const d=($('gtC').value.match(/\d{10,}/)||[''])[0];if(!d||!unpackRun(d))return gateMsg('gtBadC');location.hash=d;location.reload()};
+$('gtF').onclick=e=>{e.stopPropagation();$('gtI').click()};
+$('gtI').onchange=async()=>{const f=$('gtI').files[0];if(!f)return;try{const bm=await createImageBitmap(f),r=await new BarcodeDetector({formats:['qr_code']}).detect(bm);const v=r[0]&&(r[0].rawValue.match(/\d{10,}/)||[''])[0];if(!v)return gateMsg('gtNoQR');$('gtC').value=v;$('gtM').hidden=true}catch(x){gateMsg('gtNoQR')}};
 function replayInit(){const m=location.hash.match(/^#(\d+)$/);
+  if(/\/xem(\/|\/index\.html)?$/.test(location.pathname)&&(!m||!btcOk()))return gateShow(m&&m[1]);
   // the /xem/ page only shows replays: without a code it is not a free web version of the game
-  if(!m&&/\/xem\/?$/.test(location.pathname)){$('save').hidden=true;$('h1').textContent=tr('rpNone');$('h1').classList.add('small');REPLAY={broken:1,none:1,wait:true,sp:1,taps:[],k:0};return}
   if(!m)return;const r=unpackRun(m[1]);
   $('save').hidden=true;
   if(!r){$('h1').textContent=tr('rpBroken');$('h1').classList.add('small');REPLAY={broken:1,wait:true,sp:1,taps:[],k:0};return}
@@ -863,7 +885,7 @@ addEventListener('keydown',e=>{if(REPLAY)return;if(e.code==='Space'||e.code==='A
 function start(keep){unlock();$('lang').classList.remove('show');$('menu').classList.remove('show');$('over').classList.remove('show');$('sc').classList.remove('hide');$('sub').classList.remove('hide');if(!keep)reset();rec.n0=stepN;st='play';wk.stand=0;wk.sq=.6;puff(wk.x+24,wk.y-62,6,'#ffe9b0',50);sfx('land')}
 $('again').onclick=()=>{if(REPLAY){if(!REPLAY.broken)replayGo();return}start()};$('save').onclick=saveShot;
 function applyLang(){document.documentElement.lang=LANG;$('langT').textContent=LANG.toUpperCase();$('lang').setAttribute('aria-label',tr('lang'));
-  $('saveT').textContent=tr('save');$('vfT').textContent=tr('vf');$('bell').setAttribute('aria-label',tr('news'));$('qvST').textContent=tr('saveQ');$('qvXT').textContent=tr('close');$('againT').textContent=tr(REPLAY?'rpAgain':'again');$('lb').setAttribute('aria-label',tr('lb'));if(REPLAY&&REPLAY.wait)$('h1').textContent=tr(REPLAY.none?'rpNone':REPLAY.broken?'rpBroken':'rpTap');else if(REPLAY)replayHud();$('pp').textContent=tr('privacy');cv.setAttribute('aria-label',tr('canvas'));$('shot').alt=tr('shot');setMute(muted);setVib(vibOff);hud()}
+  $('saveT').textContent=tr('save');$('vfT').textContent=tr('vf');$('bell').setAttribute('aria-label',tr('news'));$('qvST').textContent=tr('saveQ');$('qvXT').textContent=tr('close');$('againT').textContent=tr(REPLAY?'rpAgain':'again');$('lb').setAttribute('aria-label',tr('lb'));if(REPLAY&&REPLAY.wait)$('h1').textContent=(REPLAY.none?(gateText(),''):tr(REPLAY.broken?'rpBroken':'rpTap'));else if(REPLAY)replayHud();$('pp').textContent=tr('privacy');cv.setAttribute('aria-label',tr('canvas'));$('shot').alt=tr('shot');setMute(muted);setVib(vibOff);hud()}
 $('lang').onclick=e=>{e.stopPropagation();LANG=LANG==='vi'?'en':'vi';try{localStorage.setItem('tnk_lang',LANG)}catch(er){}applyLang();
   if(st==='over'){if(whyK)why=pickQ(whyK);showCard();$('note').hidden=true}};
 $('snd').onclick=()=>{unlock();setMute(!muted)};
